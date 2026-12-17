@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <string.h>
 
+struct Name {
+    int smth;
+};
+
 int main(void) {
     char feeling[100];
 
