@@ -12,4 +12,7 @@ int main(void) {
     }
 }
 
+struct Name {
+    int smth;
+};
 
