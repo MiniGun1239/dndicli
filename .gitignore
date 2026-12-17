@@ -53,3 +53,8 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# added by me :)
+.idea/
+smth*
+
