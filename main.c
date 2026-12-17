@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 
-struct Name {
+typedef struct {
     int smth;
-};
+} Name;
 
 int main(void) {
     char feeling[100];
@@ -15,7 +15,7 @@ int main(void) {
         printf("Woah, you're %s? That's crazy\n", feeling);
     }
 
-    struct Name thing = {1};
+    Name thing = {1};
 
     printf("%i\n", thing.smth);
 }
