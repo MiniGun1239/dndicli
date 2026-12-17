@@ -14,9 +14,9 @@ int main(void) {
 
         printf("Woah, you're %s? That's crazy\n", feeling);
     }
-}
 
-struct Name {
-    int smth;
-};
+    struct Name thing = {1};
+
+    printf("%i", thing.smth);
+}
 
