@@ -1,3 +1,15 @@
-//
-// Created by Amaan on 17/12/2026.
-//
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char feeling[100];
+
+    printf("Haiii, How are you?: ");
+    if (fgets(feeling, sizeof(feeling), stdin) != NULL) {
+        feeling[strcspn(feeling, "\n")] = '\0';
+
+        printf("Woah, you're %s? That's crazy\n", feeling);
+    }
+}
+
+
