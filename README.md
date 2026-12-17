@@ -1,0 +1,2 @@
+# dndicli
+DND Dice CLI
