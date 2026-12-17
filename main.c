@@ -17,6 +17,6 @@ int main(void) {
 
     struct Name thing = {1};
 
-    printf("%i", thing.smth);
+    printf("%i\n", thing.smth);
 }
 
