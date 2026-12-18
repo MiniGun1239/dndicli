@@ -32,17 +32,11 @@ static DiceType get_dice_type(void) {
 }
 
 int main(void) {
-    char feeling[100];
+    Roll new;
+    new.dice = get_dice_type();
+    
+    const int number = roll(new);
 
-    printf("Haiii, How are you?: ");
-    if (fgets(feeling, sizeof(feeling), stdin) != NULL) {
-        feeling[strcspn(feeling, "\n")] = '\0';
-
-        printf("Woah, you're %s? That's crazy\n", feeling);
-    }
-
-    Name thing = {1};
-
-    printf("%i\n", thing.smth);
+    printf("Rolling Dice: d%d\n", number);
 }
 
