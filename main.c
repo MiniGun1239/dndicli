@@ -25,8 +25,7 @@ typedef struct {
 
 typedef struct {
     DiceType dice;
-    int advantage;
-    int disadvantage;
+    Modifier modifier;
 } Roll;
 
 static int roll(const Roll roll) {
