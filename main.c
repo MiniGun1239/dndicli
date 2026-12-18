@@ -15,18 +15,6 @@ static int roll(const Roll roll) {
     return 0;
 }
 
-static DiceType get_dice_type(void) {
-    regex_t dicetype;
-
-    const char *pattern = "^d[0-9]+([+-][0-9])?$";
-    char input[10];
-
-    printf("roll: ");
-    if (fgets(input, 10, stdin) != NULL) {
-
-    }
-}
-
 int main(void) {
     Roll new;
     new.dice = get_dice_type();

@@ -2,8 +2,10 @@
 // Created by Amaan on 18/12/2026.
 //
 
-#ifndef CLIONPROJECTS_DICE_H
-#define CLIONPROJECTS_DICE_H
+#ifndef DICE_H
+#define DICE_H
+
+#include <stdbool.h>
 
 typedef enum {
     D4,
@@ -15,14 +17,14 @@ typedef enum {
 } DiceType;
 
 typedef enum {
-    Advantage = '+',
+    Advantage    = '+',
     Disadvantage = '-',
 } ModifierType;
 
 typedef struct {
-    bool exists;
+    bool         exists;
     ModifierType type;
-    int number;
+    int          number;
 } Modifier;
 
 typedef struct {
@@ -30,4 +32,7 @@ typedef struct {
     Modifier modifier;
 } Roll;
 
-#endif //CLIONPROJECTS_DICE_H
+int get_dice_size();
+
+#endif //DICE_H
+
