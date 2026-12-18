@@ -1,5 +1,27 @@
 #include <stdio.h>
-#include <string.h>
+#include <time.h>
+#include <regex.h>
+#include <stdbool.h>
+
+typedef enum {
+    D4,
+    D6,
+    D8,
+    D10,
+    D20,
+    D100,
+} DiceType;
+
+typedef enum {
+    Advantage = '+',
+    Disadvantage = '-',
+} ModifierType;
+
+typedef struct {
+    bool exists;
+    ModifierType type;
+    int number;
+} Modifier;
 
 typedef struct {
     DiceType dice;
