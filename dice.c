@@ -10,7 +10,7 @@ int get_dice_size() {
     return 0;
 }
 
-static DiceType get_dice_type(void) {
+DiceType get_dice_type(void) {
     regex_t dicetype;
 
     const char *pattern = "^d[0-9]+([+-][0-9])?$";
