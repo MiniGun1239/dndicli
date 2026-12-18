@@ -1,32 +1,7 @@
 #include <stdio.h>
 #include <time.h>
 #include <regex.h>
-#include <stdbool.h>
-
-typedef enum {
-    D4,
-    D6,
-    D8,
-    D10,
-    D20,
-    D100,
-} DiceType;
-
-typedef enum {
-    Advantage = '+',
-    Disadvantage = '-',
-} ModifierType;
-
-typedef struct {
-    bool exists;
-    ModifierType type;
-    int number;
-} Modifier;
-
-typedef struct {
-    DiceType dice;
-    Modifier modifier;
-} Roll;
+#include <dice.h>
 
 static int roll(const Roll roll) {
     switch (roll.dice) {
@@ -48,14 +23,14 @@ static DiceType get_dice_type(void) {
 
     printf("roll: ");
     if (fgets(input, 10, stdin) != NULL) {
-        
+
     }
 }
 
 int main(void) {
     Roll new;
     new.dice = get_dice_type();
-    
+
     const int number = roll(new);
 
     printf("Rolling Dice: d%d\n", number);
