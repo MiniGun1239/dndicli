@@ -12,23 +12,16 @@ char *get_input() {
 }
 
 static int roll(const Roll roll) {
-    switch (roll.dice) {
-        case D4:    return 4;
-        case D6:    return 6;
-        case D8:    return 8;
-        case D10:   return 10;
-        case D20:   return 20;
-        case D100:  return 100;
-    }
-    return 0;
+    int size = get_dice_size(roll);
+
+
 }
 
 int main(void) {
-    Roll new;
-    new.dice = get_dice_type();
+    char *input = get_input();
 
-    const int number = roll(new);
+    // parse the input to see if its correct (regex)
 
-    printf("Rolling Dice: d%d\n", number);
+    printf("Input: %s\n", input);
 }
 
