@@ -1,3 +1,4 @@
+#include "dice.h"
 #include <stdio.h>
 #include <string.h>
 
