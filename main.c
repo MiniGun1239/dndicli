@@ -1,7 +1,14 @@
 #include <stdio.h>
-#include <time.h>
-#include <regex.h>
-#include <dice.h>
+#include <string.h>
+
+char *get_input() {
+    char input[10];
+
+    if (fgets(input, 10, stdin) != NULL) {
+        input[strcspn(input, "\n")] = '\0';
+    }
+    return input;
+}
 
 static int roll(const Roll roll) {
     switch (roll.dice) {
