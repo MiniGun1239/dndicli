@@ -5,9 +5,6 @@
 #ifndef CLIONPROJECTS_MAIN_H
 #define CLIONPROJECTS_MAIN_H
 
-#include <regex.h>
-#include <stdio.h>
-
 typedef char *string;
 
 bool is_correct_sequence(const char *input) {
