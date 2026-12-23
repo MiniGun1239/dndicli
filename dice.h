@@ -32,8 +32,11 @@ typedef struct {
     Modifier modifier;
 } Roll;
 
-int get_dice_size();
-DiceType get_dice_type();
+int get_dice_size(Roll roll);
+
+DiceType get_dice_type(string input);
+
+int apply_modifier(int rolled, Modifier modifier);
 
 #endif //DICE_H
 
