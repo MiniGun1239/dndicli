@@ -1,4 +1,6 @@
 #include "dice.h"
+#include "main.h"
+#include <regex.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -30,7 +32,7 @@ static int roll(const Roll roll) {
     const int size = get_dice_size(roll);
     // get random rumber between 1 and size
     const int final = apply_modifier(0, roll.modifier);
-    
+
     return final;
 }
 
