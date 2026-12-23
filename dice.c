@@ -33,8 +33,19 @@ DiceType get_dice_type(string input) {
     int len = (int) strlen(input);
 
     for (int i = 0; i < len; i++) {
-        switch (input[i]) {
-            case 'd':;
+        if (i == 0) {}
+
+        if (input[i] == '+' || input[i] == '-') {
+            found_dice = true;
+            if (input[i] == '+') {
+                modifier_type = Advantage;
+            } else {
+                modifier_type = Disadvantage;
+            }
+            found_modifier = true;
+        }
+        if (!found_dice) {
+            dice_buf[i - 1] = input[i];
         }
     }
 }
