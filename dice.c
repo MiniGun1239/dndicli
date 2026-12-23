@@ -29,8 +29,19 @@ int apply_modifier(int rolled, Modifier modifier) {
     }
 }
 
-DiceType get_dice_type(string input) {
-    int len = (int) strlen(input);
+DiceType get_dice_type(const string input) {
+    const int len = (int) strlen(input);
+
+    int dice_digits = 0;
+    int dice_buf[3];
+    int dice_size = 0;
+    bool found_dice = false;
+
+    int buf_count = 0;
+    bool found_modifier = false;
+    ModifierType modifier_type;
+    int mod_buf[2];
+
 
     for (int i = 0; i < len; i++) {
         if (i == 0) {}
