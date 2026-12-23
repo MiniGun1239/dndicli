@@ -4,6 +4,7 @@
 
 #include "main.h"
 #include "dice.h"
+#include <math.h>
 #include <string.h>
 
 int get_dice_size(const Roll roll) {
