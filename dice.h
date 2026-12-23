@@ -34,7 +34,6 @@ typedef struct {
 
 int get_dice_size();
 DiceType get_dice_type();
-bool is_correct_sequence();
 
 #endif //DICE_H
 
