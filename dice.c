@@ -47,6 +47,11 @@ DiceType get_dice_type(string input) {
         if (!found_dice) {
             dice_buf[i - 1] = input[i];
         }
+
+        if (found_modifier && buf_count < 2) {
+            mod_buf[0] = input[i];
+            buf_count++;
+        }
     }
 }
 
