@@ -24,7 +24,7 @@ typedef enum {
 typedef struct {
     bool         exists;
     ModifierType type;
-    int          number;
+    int          value;
 } Modifier;
 
 typedef struct {
