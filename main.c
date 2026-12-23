@@ -17,8 +17,11 @@ static int roll(const Roll roll) {
 
 }
 
-int main(void) {
-    char *input = get_input();
+static void help(void) {
+    printf("Usage: roll [dice notation]");
+    printf("(x) = optional, [x] = required\n");
+    printf("[dice notation] = d[dice_size]([+/-][advantage/disadvantage])\n");
+}
 
 int main(int argc, string argv[]) {
     if (argc != 2) {
