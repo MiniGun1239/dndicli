@@ -12,9 +12,11 @@ char *get_input() {
 }
 
 static int roll(const Roll roll) {
-    int size = get_dice_size(roll);
-
-
+    const int size = get_dice_size(roll);
+    // get random rumber between 1 and size
+    const int final = apply_modifier(0, roll.modifier);
+    
+    return final;
 }
 
 static void help(void) {
