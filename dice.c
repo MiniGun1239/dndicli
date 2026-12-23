@@ -53,5 +53,9 @@ DiceType get_dice_type(string input) {
             buf_count++;
         }
     }
+
+    for (int i = 0; i < sizeof(dice_buf) / sizeof(dice_buf[0]); i++) {
+        dice_size += dice_buf[i] * (int) pow(10, i);
+    }
 }
 
