@@ -20,8 +20,17 @@ static int roll(const Roll roll) {
 int main(void) {
     char *input = get_input();
 
-    // parse the input to see if its correct (regex)
-
-    printf("Input: %s\n", input);
+int main(int argc, string argv[]) {
+    if (argc != 2) {
+        help();
+    } else {
+        const char *input = argv[1];
+        if (is_correct_sequence(input)) {
+            printf("Input: %s\n", input);
+        } else {
+            help();
+            return 1;
+        }
+    }
 }
 
