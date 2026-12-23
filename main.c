@@ -11,6 +11,21 @@ char *get_input() {
     return input;
 }
 
+static bool is_correct_sequence(const char *input) {
+    regex_t regex;
+
+    const char *pattern = "^d(4|6|8|10|20|100)([+-][0-9]+)?$";
+
+    if (regcomp(&regex, pattern, REG_EXTENDED | REG_NOSUB) != 0) {
+        return false;
+    }
+
+    const int status = regexec(&regex, input, 0, NULL, 0);
+    regfree(&regex);
+
+    return status == 0;
+}
+
 static int roll(const Roll roll) {
     const int size = get_dice_size(roll);
     // get random rumber between 1 and size
