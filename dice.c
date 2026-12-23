@@ -18,7 +18,7 @@ int get_dice_size(const Roll roll) {
     return 0;
 }
 
-int apply_modifier(int rolled, Modifier modifier) {
+int apply_modifier(const int rolled, const Modifier modifier) {
     if (!modifier.exists) {
         return rolled;
     }
