@@ -27,6 +27,7 @@ int apply_modifier(const int rolled, const Modifier modifier) {
         case Advantage   : return rolled + modifier.value;
         case Disadvantage: return rolled - modifier.value;
     }
+    return rolled;
 }
 
 DiceType get_dice_type(const string input) {
