@@ -5,7 +5,10 @@
 #ifndef CLIONPROJECTS_MAIN_H
 #define CLIONPROJECTS_MAIN_H
 
-typedef char *string;
+typedef struct {
+    int rolled;
+    int  final;
+} Result;
 
 #endif //CLIONPROJECTS_MAIN_H
 
