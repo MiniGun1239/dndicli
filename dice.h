@@ -19,6 +19,7 @@ typedef enum {
 typedef enum {
     Advantage    = '+',
     Disadvantage = '-',
+    None
 } ModifierType;
 
 typedef struct {
@@ -34,7 +35,7 @@ typedef struct {
 
 int get_dice_size(Roll roll);
 
-DiceType get_dice_type(string input);
+Roll get_roll(const char *input);
 
 int apply_modifier(int rolled, Modifier modifier);
 

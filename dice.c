@@ -2,7 +2,6 @@
 // Created by Amaan on 18/12/2026.
 //
 
-#include "main.h"
 #include "dice.h"
 #include <math.h>
 #include <string.h>
@@ -19,6 +18,17 @@ int get_dice_size(const Roll roll) {
     return 0;
 }
 
+DiceType get_dice_type(int input) {
+    switch (input) {
+        case 4:   return D4;
+        case 6:   return D6;
+        case 8:   return D8;
+        case 12:  return D12;
+        case 20:  return D20;
+        case 100: return D100;
+    }
+}
+
 int apply_modifier(const int rolled, const Modifier modifier) {
     if (!modifier.exists) {
         return rolled;
@@ -31,7 +41,8 @@ int apply_modifier(const int rolled, const Modifier modifier) {
     return rolled;
 }
 
-DiceType get_dice_type(const string input) {
+// HOLY TRASH CODE OMG, i should be banned from C at this point sheesh
+Roll get_roll(const char *input) {
     const int len = (int) strlen(input);
 
     int dice_digits = 0;
@@ -41,8 +52,10 @@ DiceType get_dice_type(const string input) {
 
     int buf_count = 0;
     bool found_modifier = false;
-    ModifierType modifier_type;
+    ModifierType modifier_type = None;
+    int mod_value = 0;
     int mod_buf[2];
+    int until_mod = 0;
 
 
     for (int i = 0; i < len; i++) {
@@ -62,13 +75,28 @@ DiceType get_dice_type(const string input) {
         }
 
         if (found_modifier && buf_count < 2) {
-            mod_buf[0] = input[i];
+            if (until_mod == 0) {
+                until_mod = i;
+            }
+            mod_buf[i-until_mod] = input[i];
             buf_count++;
         }
     }
 
-    for (int i = 0; i < sizeof(dice_buf) / sizeof(dice_buf[0]); i++) {
-        dice_size += dice_buf[i] * (int) pow(10, i);
+    for (int i = 0; i < buf_count; i++) {
+        mod_value += dice_buf[i] * (int) pow(10, i);
     }
+
+    const DiceType dice_type = get_dice_type(dice_size);
+    const Modifier modifier = {
+        .exists = found_modifier,
+        .type = modifier_type,
+        .value = mod_value,
+    };
+
+    return (Roll) {
+        .dice = dice_type,
+        .modifier = modifier
+    };
 }
 
