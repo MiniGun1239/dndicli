@@ -5,6 +5,7 @@
 #include "dice.h"
 #include <math.h>
 #include <string.h>
+#include <ctype.h>
 
 int get_dice_size(const Roll roll) {
     switch (roll.dice) {
@@ -26,6 +27,7 @@ DiceType get_dice_type(int input) {
         case 12:  return D12;
         case 20:  return D20;
         case 100: return D100;
+        default: return D20;
     }
 }
 
@@ -37,66 +39,50 @@ int apply_modifier(const int rolled, const Modifier modifier) {
     switch (modifier.type) {
         case Advantage   : return rolled + modifier.value;
         case Disadvantage: return rolled - modifier.value;
+        case None: break;
     }
     return rolled;
 }
 
 // HOLY TRASH CODE OMG, i should be banned from C at this point sheesh
 Roll get_roll(const char *input) {
-    const int len = (int) strlen(input);
+    const Roll empty = {0};
+    if (!input || !*input) return empty;
 
-    int dice_digits = 0;
-    int dice_buf[3];
+    const char *p = input;
+    if (*p == 'd' || *p == 'D') p++; // optional leading 'd'
+
     int dice_size = 0;
-    bool found_dice = false;
-
-    int buf_count = 0;
-    bool found_modifier = false;
-    ModifierType modifier_type = None;
-    int mod_value = 0;
-    int mod_buf[2];
-    int until_mod = 0;
-
-
-    for (int i = 0; i < len; i++) {
-        if (i == 0) {}
-
-        if (input[i] == '+' || input[i] == '-') {
-            found_dice = true;
-            if (input[i] == '+') {
-                modifier_type = Advantage;
-            } else {
-                modifier_type = Disadvantage;
-            }
-            found_modifier = true;
-        }
-        if (!found_dice) {
-            dice_buf[i - 1] = input[i];
-        }
-
-        if (found_modifier && buf_count < 2) {
-            if (until_mod == 0) {
-                until_mod = i;
-            }
-            mod_buf[i-until_mod] = input[i];
-            buf_count++;
-        }
+    while (isdigit((unsigned char) *p)) {
+        dice_size = dice_size * 10 + ((int) *p - (int) '0');
+        p++;
     }
 
-    for (int i = 0; i < buf_count; i++) {
-        mod_value += dice_buf[i] * (int) pow(10, i);
+    bool mod_found = false;
+    ModifierType mod_type = None;
+    int mod_value = 0;
+
+    if (*p == '+' || *p == '-') {
+        mod_found = true;
+        mod_type = (*p == '+') ? Advantage : Disadvantage;
+        p++;
+
+        while (isdigit((unsigned char)*p)) {
+            mod_value = mod_value * 10 + (*p - '0');
+            p++;
+        }
     }
 
     const DiceType dice_type = get_dice_type(dice_size);
     const Modifier modifier = {
-        .exists = found_modifier,
-        .type = modifier_type,
-        .value = mod_value,
+        .exists = mod_found,
+        .type   = mod_type,
+        .value  = mod_value,
     };
 
-    return (Roll) {
-        .dice = dice_type,
-        .modifier = modifier
+    return (Roll){
+        .dice     = dice_type,
+        .modifier = modifier,
     };
 }
 
