@@ -2,6 +2,7 @@
 #include "main.h"
 #include <regex.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 char *get_input() {
@@ -28,31 +29,46 @@ static bool is_correct_sequence(const char *input) {
     return status == 0;
 }
 
-static int roll(const Roll roll) {
+static Result spin(const Roll roll) {
     const int size = get_dice_size(roll);
-    // get random rumber between 1 and size
+
+    const int rolled = rand() % size + 1;
+
     const int final = apply_modifier(0, roll.modifier);
 
-    return final;
+    return (Result) {
+        .rolled = rolled,
+        .final  = final
+    };
 }
 
 static void help(void) {
     printf("Usage: roll [dice notation]");
+
     printf("(x) = optional, [x] = required\n");
-    printf("[dice notation] = d[dice_size]([+/-][advantage/disadvantage])\n");
+    printf("[dice notation] = d[4|6|8|12|20|100]([+/-][value])\n");
 }
 
-int main(int argc, string argv[]) {
+int main(const int argc, const char *argv[]) {
+    if (argc == 1) {
+        // Roll D20
+    }
+
     if (argc != 2) {
         help();
-    } else {
-        const char *input = argv[1];
-        if (is_correct_sequence(input)) {
-            printf("Input: %s\n", input);
-        } else {
-            help();
-            return 1;
-        }
+        return 1;
     }
+
+    const char *input = argv[1];
+    if (is_correct_sequence(input)) {
+        printf("Input: %s\n", input);
+    } else {
+        help();
+        return 1;
+    }
+
+    const Roll roll = get_roll(input);
+
+    Result result = spin(roll);
 }
 
