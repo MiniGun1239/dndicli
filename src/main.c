@@ -3,7 +3,6 @@
 #include <regex.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <time.h>
 
 static bool is_correct_sequence(const char *input) {
@@ -46,7 +45,7 @@ static void display_output(const DiceType dice_type, const Result result) {
         return;
     }
     if (rolled > final) {
-        printf("%s: %i (%i -%i)\n", dice, final, rolled, difference);
+        printf("%s: %i (%i %i)\n", dice, final, rolled, difference);
         return;
     }
 
