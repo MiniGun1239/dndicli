@@ -84,11 +84,12 @@ int main(const int argc, const char *argv[]) {
     }
 
     const char *input = argv[1];
-    if (is_correct_sequence(input)) {
-        printf("Input: %s\n", input);
-    } else {
+    if (!is_correct_sequence(input)) {
         help();
         return 1;
     }
+
+    roll_sequence(input);
+    return 0;
 }
 
