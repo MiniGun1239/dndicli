@@ -19,7 +19,7 @@ int get_dice_size(const Roll roll) {
     return 0;
 }
 
-char *dice_type_to_str(const DiceType dice) {
+char *dice_type_to_string(const DiceType dice) {
     switch (dice) {
         case D4:    return "D4";
         case D6:    return "D6";

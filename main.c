@@ -4,15 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-static char *get_input() {
-    char input[10];
-
-    if (fgets(input, 10, stdin) != NULL) {
-        input[strcspn(input, "\n")] = '\0';
-    }
-    return input;
-}
+#include <time.h>
 
 static bool is_correct_sequence(const char *input) {
     regex_t regex;
@@ -34,7 +26,7 @@ static Result spin(const Roll roll) {
 
     const int rolled = rand() % size + 1;
 
-    const int final = apply_modifier(0, roll.modifier);
+    const int final = apply_modifier(rolled, roll.modifier);
 
     return (Result) {
         .rolled = rolled,
@@ -55,6 +47,7 @@ static void display_output(const DiceType dice_type, const Result result) {
     }
     if (rolled > final) {
         printf("%s: %i (%i -%i)\n", dice, final, rolled, difference);
+        return;
     }
 
     printf("%s: %i\n", dice, final);
@@ -67,9 +60,22 @@ static void help(void) {
     printf("[dice notation] = d[4|6|8|12|20|100]([+/-][value])\n");
 }
 
+int roll_sequence(const char *input) {
+    const Roll roll = get_roll(input);
+
+    const Result result = spin(roll);
+
+    display_output(roll.dice, result);
+
+    return 0;
+}
+
 int main(const int argc, const char *argv[]) {
+    srand((unsigned int)time(NULL));
+
     if (argc == 1) {
-        // Roll D20
+        roll_sequence("d20");
+        return 0;
     }
 
     if (argc != 2) {
@@ -84,13 +90,5 @@ int main(const int argc, const char *argv[]) {
         help();
         return 1;
     }
-
-    const Roll roll = get_roll(input);
-
-    const Result result = spin(roll);
-
-    display_output(roll.dice, result);
-
-    return 0;
 }
 
