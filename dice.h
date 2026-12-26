@@ -34,6 +34,7 @@ typedef struct {
 } Roll;
 
 int get_dice_size(Roll roll);
+char *dice_type_to_string(DiceType dice);
 
 Roll get_roll(const char *input);
 

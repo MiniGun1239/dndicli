@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-char *get_input() {
+static char *get_input() {
     char input[10];
 
     if (fgets(input, 10, stdin) != NULL) {
@@ -42,6 +42,24 @@ static Result spin(const Roll roll) {
     };
 }
 
+static void display_output(const DiceType dice_type, const Result result) {
+    const int rolled = result.rolled;
+    const int final = result.final;
+    const unsigned int difference = (unsigned int) final - rolled;
+
+    const char *dice = dice_type_to_string(dice_type);
+
+    if (rolled < final) {
+        printf("%s: %i (%i +%i)\n", dice, final, rolled, difference);
+        return;
+    }
+    if (rolled > final) {
+        printf("%s: %i (%i -%i)\n", dice, final, rolled, difference);
+    }
+
+    printf("%s: %i\n", dice, final);
+}
+
 static void help(void) {
     printf("Usage: roll [dice notation]");
 
@@ -69,6 +87,10 @@ int main(const int argc, const char *argv[]) {
 
     const Roll roll = get_roll(input);
 
-    Result result = spin(roll);
+    const Result result = spin(roll);
+
+    display_output(roll.dice, result);
+
+    return 0;
 }
 

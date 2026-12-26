@@ -19,7 +19,19 @@ int get_dice_size(const Roll roll) {
     return 0;
 }
 
-DiceType get_dice_type(int input) {
+char *dice_type_to_str(const DiceType dice) {
+    switch (dice) {
+        case D4:    return "D4";
+        case D6:    return "D6";
+        case D8:    return "D8";
+        case D12:   return "D12";
+        case D20:   return "D20";
+        case D100:  return "D100";
+    }
+    return "D20";
+}
+
+static DiceType get_dice_type(const int input) {
     switch (input) {
         case 4:   return D4;
         case 6:   return D6;
