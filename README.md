@@ -34,3 +34,12 @@ cc -Wall -Wextra -o roll src/main.c src/dice.c &&
 ```
 curl -L https://github.com/MiniGun1239/dndicli/releases/download/v1.0.0/roll-1.0.0-x86_64-Linux -o roll
 ```
+
+
+### Journal / Thoughts / Notes
+
+I really like dnd, and C, and I haven't touched C coding since maybe 2021 so I decided to get back into C with a simple dice roller...  how hard could that possibly be?...
+
+C is so different, i learnt new things, old things, things i crashed out over, and made me appreciate more, the more simpler languages to learn like Rust, or Python.
+
+I thought no OOC wont matter in C... it did, a lot, i wouldve done things so much differently if i did this in rust, probably just would've been one hour of total coding i think
