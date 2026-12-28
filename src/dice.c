@@ -6,8 +6,8 @@
 #include <math.h>
 #include <ctype.h>
 
-int get_dice_size(const Roll roll) {
-    switch (roll.dice) {
+int get_dice_size(const DiceType dice) {
+    switch (dice) {
         case D4:    return 4;
         case D6:    return 6;
         case D8:    return 8;

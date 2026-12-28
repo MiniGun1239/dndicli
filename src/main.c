@@ -21,7 +21,7 @@ static bool is_correct_sequence(const char *input) {
 }
 
 static Result spin(const Roll roll) {
-    const int size = get_dice_size(roll);
+    const int size = get_dice_size(roll.dice);
 
     const int rolled = rand() % size + 1;
 
@@ -38,18 +38,27 @@ static void display_output(const DiceType dice_type, const Result result) {
     const int final = result.final;
     const unsigned int difference = (unsigned int) final - rolled;
 
+    char *extra = "";
+
     const char *dice = dice_type_to_string(dice_type);
 
-    if (rolled < final) {
-        printf("%s: %i (%i +%i)\n", dice, final, rolled, difference);
-        return;
-    }
-    if (rolled > final) {
-        printf("%s: %i (%i %i)\n", dice, final, rolled, difference);
-        return;
+    if (get_dice_size(dice_type) == 20) {
+        if (rolled == 20) {
+            extra = "(Nat 20!!)";
+        } else if (rolled == 1) {
+            extra = "(Critical Failure)";
+        }
     }
 
-    printf("%s: %i\n", dice, final);
+    if (rolled < final) {
+        printf("%s: %i (%i +%i)", dice, final, rolled, difference);
+    } else if (rolled > final) {
+        printf("%s: %i (%i -%i)", dice, final, rolled, difference);
+    } else {
+        printf("%s: %i", dice, final);
+    }
+
+    printf(" %s\n", extra);
 }
 
 static void help(void) {

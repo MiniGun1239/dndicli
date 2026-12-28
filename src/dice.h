@@ -33,7 +33,7 @@ typedef struct {
     Modifier modifier;
 } Roll;
 
-int get_dice_size(Roll roll);
+int get_dice_size(DiceType dice);
 char *dice_type_to_string(DiceType dice);
 
 Roll get_roll(const char *input);
