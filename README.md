@@ -1,11 +1,18 @@
 # DND Dice (CLI)
-DND Dice CLI
+DND Dice Rolling but as a CLI tool hehe
+
+## Description / Premise  
+Have you ever wanted to play dnd, or just roll some dice, but for some odd reason you wanted to use a CLI tool instead of a GUI?  
+Well, fear not! this tool is here to help you!
+
+All you need to know is simple notation and voilà, your result!
 
 ## Features
 
 * **Roll Dices:** Roll the most mainstream dnd / other ttrpg dices
   * D4, D6, D8, D12, D20, D100
-* **Accounts for advantage and disadvantage**
+* **Accounts for +/- stats**
+* **Shows Crit Fail and Success**
 
 ## Usage
 
@@ -14,10 +21,32 @@ Syntax:
 ./roll d[Dice_Size]([+/-][value])
 ```
 
+Dices Available:
+* D4
+* D6
+* D8
+* D12
+* D20
+* D100
+
+### Examples  
 
 ```shell
-./roll d20
+~> ./roll d100
+D100: 85
 ```
+
+```shell
+~> ./roll d20+8
+D20: 9 (1 +8) (Critical Failure)
+```
+
+```shell
+~> ./roll d4+3
+D4: 5 (2 +3) 
+```
+
+etc
 
 ## Building
 
@@ -30,7 +59,7 @@ cc -Wall -Wextra -o roll src/main.c src/dice.c &&
 ./roll
 ```
 
-## Installing
+## Downloading (Linux Only)
 ```
 curl -L https://github.com/MiniGun1239/dndicli/releases/download/v1.0.0/roll-1.0.0-x86_64-Linux -o roll
 ```
