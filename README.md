@@ -61,7 +61,7 @@ cc -Wall -Wextra -o roll src/main.c src/dice.c &&
 
 ## Downloading (Linux Only)
 ```
-curl -L https://github.com/MiniGun1239/dndicli/releases/download/v1.0.0/roll-1.0.0-x86_64-Linux -o roll
+curl -L https://github.com/MiniGun1239/dndicli/releases/download/v1.1.0/roll-1.1.0-x86_64-Linux -o roll
 ```
 
 
