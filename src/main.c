@@ -53,7 +53,7 @@ static void display_output(const DiceType dice_type, const Result result) {
     if (rolled < final) {
         printf("%s: %i (%i +%i)", dice, final, rolled, difference);
     } else if (rolled > final) {
-        printf("%s: %i (%i -%i)", dice, final, rolled, difference);
+        printf("%s: %i (%i %i)", dice, final, rolled, difference);
     } else {
         printf("%s: %i", dice, final);
     }
