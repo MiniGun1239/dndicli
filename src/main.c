@@ -68,7 +68,7 @@ static void help(void) {
     printf("[dice notation] = d[4|6|8|12|20|100]([+/-][value])\n");
 }
 
-int roll_sequence(const char *input) {
+static int roll_sequence(const char *input) {
     const Roll roll = get_roll(input);
 
     const Result result = spin(roll);
