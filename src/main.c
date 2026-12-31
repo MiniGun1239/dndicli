@@ -8,7 +8,7 @@
 static bool is_correct_sequence(const char *input) {
     regex_t regex;
 
-    const char *pattern = "^d(4|6|8|10|20|100)([+-][0-9]+)?$";
+    const char *pattern = "^d(4|6|8|12|20|100)([+-][0-9]+)?$";
 
     if (regcomp(&regex, pattern, REG_EXTENDED | REG_NOSUB) != 0) {
         return false;
@@ -62,7 +62,8 @@ static void display_output(const DiceType dice_type, const Result result) {
 }
 
 static void help(void) {
-    printf("Usage: roll [dice notation]");
+    printf("Usage: roll (dice notation)\n");
+    printf("Default = d20\n\n");
 
     printf("(x) = optional, [x] = required\n");
     printf("[dice notation] = d[4|6|8|12|20|100]([+/-][value])\n");
