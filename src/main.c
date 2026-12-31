@@ -23,7 +23,7 @@ static bool is_correct_sequence(const char *input) {
 static Result spin(const Roll roll) {
     const int size = get_dice_size(roll.dice);
 
-    const int rolled = rand() % size + 1;
+    const int rolled = (int) arc4random_uniform((__uint32_t) size) + 1;
 
     const int final = apply_modifier(rolled, roll.modifier);
 
@@ -80,8 +80,6 @@ static int roll_sequence(const char *input) {
 }
 
 int main(const int argc, const char *argv[]) {
-    srand((unsigned int)time(NULL));
-
     if (argc == 1) {
         roll_sequence("d20");
         return 0;
