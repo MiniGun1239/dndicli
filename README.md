@@ -61,8 +61,11 @@ cc -Wall -Wextra -o roll src/main.c src/dice.c &&
 
 ## Downloading (Linux Only)
 ```
-curl -L https://github.com/MiniGun1239/dndicli/releases/download/v1.1.1/roll-1.1.1-x86_64-Linux -o roll
+curl -L https://github.com/MiniGun1239/dndicli/releases/download/v1.1.2/roll-1.1.2-x86_64-Linux -o roll
 ```
+
+### Software Limitations  
+* Need glibc version >= **2.36**
 
 
 ### Journal / Thoughts / Notes
